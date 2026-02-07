@@ -1,0 +1,379 @@
+/* 
+  Reglas generales aplicadas a todos los elementos
+*/
+* {
+    margin:0;
+    padding: 0; 
+    box-sizing: border-box;
+}   
+
+html {
+    font-family: "Lucida Sans", sans-serif;
+}
+
+/* 
+  Encabezado de Menú
+*/
+.barnav {
+    background:#4A2E1F;
+    color: #F7F3E9;
+    display: flex;
+    justify-content: space-between; /*Hace que logo a la izq y el menú a la derecha*/
+    align-items: center;
+    padding: 10px 20px;
+
+}
+.menu {
+  display: flex;
+  align-items: center; /* centra verticalmente la imagen y el texto */
+  gap: 10px; /* espacio entre logo y texto */
+}
+.col-3 {
+  display: flex;
+  align-items: center; 
+  gap: 10px;           
+}
+
+.col-3 img{
+ width:50%;
+ height:auto ;
+}
+
+.col-3 span {
+  font-family: Helvetica, sans-serif;
+  font-size: 2.5rem; /* ajusta a tu gusto */
+  font-weight: 500;  /* grosor de la letra */
+}
+
+/* 
+  Clearfix para filas tipo grid 
+*/
+.row::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/*
+  Sistema de columnas responsivo usando clases "col-"
+  Cada columna flota a la izquierda y lleva padding para separación
+*/
+[class^="col-"],
+[class*=" col-"] {
+    float: left;
+    padding: 15px;
+    width: 100%; /* Por defecto, columnas ocupan todo el ancho en móvil */
+    box-sizing: border-box;
+}
+
+/* Grid de 12 columnas: desktop */
+.col-1  { width: 8.33%; }
+.col-2  { width: 16.66%; }
+.col-3  { width: 25%; }
+.col-4  { width: 33.33%; }
+.col-5  { width: 41.66%; }
+.col-6  { width: 50%; }
+.col-7  { width: 58.33%; }
+.col-8  { width: 66.66%; }
+.col-9  { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+.nav-menu {
+  list-style: none;        /* quita los puntos de lista */
+  display: flex;           /* hace que los li estén en fila */
+  gap: 20px;               /* espacio entre cada link */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li a {
+  text-decoration: none;   
+  color: #F7F3E9;
+  background-color: #2e1c12;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.nav-menu li a:hover {
+  background: #3B1F13;
+  border-radius: 5px;
+}
+
+.row{
+    display: block;
+}
+
+.banner {
+  min-height: 100vh; /* ocupa toda la pantalla */
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("../img/baner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-content {
+  text-align: center;
+}
+h1{
+    font-size: 3.5rem;
+}
+.cta-button {
+        background: linear-gradient(45deg, #FFD700 ,#227cf3,  #D32F2F);
+        color: #fff;
+        padding: 1rem 2.5rem;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 80px;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px #1f2933;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding-bottom: 10px;
+        position: relative;
+        gap: 4rem;
+        }
+
+.cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px #1f2933;
+        background: linear-gradient(45deg, #4A2E1F);
+        }
+        /*baner deslizante*/
+        .products {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #ebebeb);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #000000;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #12221e);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(100deg, transparent,#FFF176,#81D4FA,#F28B82, transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-image img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .product-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000;
+            margin-top: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+/* menu*/
+.scrolling-banner {
+  width: 100%;
+  overflow: hidden; /* Oculta el contenido fuera del contenedor */
+  background-color: #333;
+  color: white;
+  padding: 10px 0;
+  white-space: nowrap; /* Mantiene el texto en una sola línea */
+  box-sizing: border-box;
+}
+
+.scrolling-banner span {
+  display: inline-block;
+  padding-left: 100%; /* Inicia el texto fuera de la vista */
+  /* Aplica la animación */
+  animation: scrollText 15s linear infinite; 
+}
+
+@keyframes scrollText {
+  0%   { transform: translate(0, 0); } /* Posición inicial (fuera a la derecha) */
+  100% { transform: translate(-100%, 0); } /* Posición final (fuera a la izquierda) */
+}
+/* Footer */
+.footer {
+  background: #4A2E1F;
+  color: white;
+  padding: 40px 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #e10600;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.footer-section p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.social-links a {
+  margin-right: 10px;
+}
+
+.social-links img {
+  width: 30px;
+  height: 30px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+}
+
+/* RESPONSIVIDAD TOTAL CON MEDIA QUERIES */
+/* Para pantallas menores a 900px, las columnas ocupan el 100% (stack vertical) */
+@media (max-width: 900px) {
+    [class^="col-"],
+    [class*=" col-"] {
+        width: 100% !important;
+        float: none;
+        display: block;
+        padding: 10px;
+    }
+    .row {
+        display: block;
+        width: 100%;
+    }
+    .header,
+    footer {
+        text-align: center;
+    }
+}
+
+/* Para tablets entre 901px y 1200px, 2 columnas por fila */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+    .col-7, .col-8, .col-9, .col-10, .col-11,
+    .col-12 {
+        width: 100%;
+    }
+    .col-6 { width: 50%; }
+    .col-4 { width: 33.33%; }
+    .col-3 { width: 25%; }
+}
+
+/* Para desktop a partir de 1201px usamos la grilla 12-col como arriba */
+
+/* Opcional: Mejora a las imágenes dentro de columnas para que respondan bien */
+[class^="col-"] img,
+[class*=" col-"] img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
